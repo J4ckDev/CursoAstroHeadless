@@ -78,3 +78,21 @@ Para la creación de un nuevo proyecto Astro se siguen los siguientes pasos:
 3. Luego aparecerá la pregunta **How would you like to start your new project?**, de las 4 opciones que muestra usé la última opción _Use minimal (empty) template_, de este modo tengo la estrucutura del proyecto con solo una página.
 4. Las otras preguntas son si se instalan las dependencias (seleccioné si para ahorrarme un `npm install`) y si se inicializa un repositorio (en mi caso seleccioné si para ahorrarme el `git init`).
 5. Por último, Astro se encarga de configurar todo y solo es correr el comando `npm run dev`.
+
+### Algunas configuraciones
+
+Para mantener un código formateado, vamos a hacer uso de Prettier, para lo cuál lo vamos a instalar en las dependencias del proyecto usando el comando `npm install --save-dev prettier` y después instalamos un plugin para formatear los archivos de astro con el comando `npm install prettier-plugin-astro --save-dev`, luego se crea un archivo `.prettierrc` con la siguiente información:
+
+```json
+{
+  "plugins": ["prettier-plugin-astro"],
+  "overrides": [
+    {
+      "files": "*.astro",
+      "options": {
+        "parser": "astro"
+      }
+    }
+  ]
+}
+```
