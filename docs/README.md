@@ -168,8 +168,8 @@ Si requiero ejecutar código Javascript en el cliente, solo debo hacer uso de un
       </div>
     </html>
     <script>
-    import { setupGetCatButton } from "./cat";
-    setupGetCatButton();
+      import { setupGetCatButton } from "./cat";
+      setupGetCatButton();
     </script>
   ```
 
@@ -182,3 +182,14 @@ Son fragmentos de código reutilizables que usualmente se guardan en la carpeta 
 Si se usa CSS puro, es posible tener un archivo CSS global y también es posible tener archivos CSS por componente usando un scope. En caso de querer usar Tailwind, Astro tiene un pugin para integrarlo. 
 
 Para importar un archivo CSS se usa la línea de código `import "ruta/al/archivo.css"` y para estilos propios de un componente, al final del archivo se crea una etiqueta style que Astro automáticamente identificará para asignar estilos propios de ese componente.
+
+### Layouts
+
+Con el objetivo de reutilizar código para diferentes interfaces, es posible hacer uso de layouts, lo que nos permite crear una estructura para usarlo en las diferentes páginas de la aplicación. Para eso en los archivos del layout hacemos uso de la etiqueta `<slot />`, con la cuál le indicamos a Astro que ahí debe montar los children que le indiquemos. Es posible tener múltiples slot en un mismo layput siempre y cuando se le asigne un ID, para que Astro sepa donde montar lo que le indiquemos.
+
+### Gestión de colecciones Markdown
+
+Astro ofrece esta opción interesante para usar archivos markdown con contenido y metadatos, esto es útil para mostrar documentación técnica o para mostrar un blog. Usando las **fences** adicionamos los metadatos que queremos mostrar en el archivo markdown, y para validar esos metadatos creamos
+la definición de como estará estructurada la colección y mediante Zod validamos que se cumplan esas indicaciones.
+
+Ahora para crear las rutas de los archivos Markdown, se usa un archivo dinámico `[slug].astro` y se crea la función `getStaticPaths` para que Astro nos pueda generar las rutas de los archivos markdown.

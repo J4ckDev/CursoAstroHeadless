@@ -1,5 +1,5 @@
 ---
-import "../styles.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
 import DogPics from "../components/DocPics.astro";
 const title = "Hello World";
 
@@ -19,31 +19,25 @@ const responseDogs = await res1.json();
 const dogImageUrls = responseDogs?.message ?? [imageError];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>{title}</h1>
-    <img
-      src={dogImageUrl}
-      alt="Random Dog"
-      style="max-width: 400px; height: auto;"
-    />
-    <h2>Dogs</h2>
-    <DogPics urls={dogImageUrls} />
-    <div>
-      <button id="cat-image-button">Get Cat Image</button>
-    </div>
-    <div>
-      <img id="cat-image" style="max-width: 400px; height: auto;" />
-    </div>
-  </body>
-</html>
+<BaseLayout title="Home">
+  <h1>{title}</h1>
+  <img
+    src={dogImageUrl}
+    alt="Random Dog"
+    style="max-width: 400px; height: auto;"
+  />
+  <h2>Dogs</h2>
+  <DogPics urls={dogImageUrls} />
+  <div>
+    <button id="cat-image-button">Get Cat Image</button>
+  </div>
+  <div>
+    <img id="cat-image" style="max-width: 400px; height: auto;" />
+  </div>
+  <a href="/about">About</a>
+  <a href="/blog">Go to blog page</a>
+</BaseLayout>
+
 <script>
   import { setupGetCatButton } from "./cat";
   setupGetCatButton();

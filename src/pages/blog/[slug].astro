@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from "astro";
+import type { Post } from "../../interfaces/posts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+interface Props {
+  post: Post;
+}
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("postCollection");
+  return posts.map((post: Post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await post.render(); // Render procesa el markdown de forma segura y retorna el componente Content
+---
+
+<BaseLayout title={post.data.title}>
+  <h1>{post.data.title}</h1>
+  <img src={post.data.image} alt={post.data.title} />
+  <p>{post.data.description}</p>
+  <article>
+    <Content />
+  </article>
+</BaseLayout>
