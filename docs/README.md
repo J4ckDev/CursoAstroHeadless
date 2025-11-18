@@ -96,3 +96,79 @@ Para mantener un código formateado, vamos a hacer uso de Prettier, para lo cuá
   ]
 }
 ```
+
+## Trabajando en Astro
+
+Para escribir ejecución de código Javascript en el servidor para usarlo en los archivos `.astro`, al inicio del archivo existe algo llamado **fences**, lo cuál demarca en el framework la ejecución del código Javascript. Por ejemplo para un **Hello World** se haría lo siguiente:
+
+```jsx
+---
+const title = "Hello World";
+---
+
+<html>
+...
+  <h1>{title}</h1>
+...
+</html>
+```
+
+Si por ejemplo realizo una petición a una URL como `https://dog.ceo/api/breeds/image/random` para obtener una imagen aleatoria de perritos y la ejecuto en el archivo `.astro`, como este framework por defecto está en modo SSG, al hacer un `npm run build` la aplicación ejecuta el código Javascript, obtiene la URL y esta quedará como un `src` estático con la ubicación a la última imagen generada aleatoriamente.
+
+```jsx
+---
+const res = await fetch("https://dog.ceo/api/breeds/image/random");
+const response = await res.json();
+const dogImageUrl = response?.message ?? imageError;
+
+// Si en la compilación dogImageUrl es igual a https://images.dog.ceo/breeds/gaddi-indian/Gaddi.jpg entonces el HTML resultante será
+---
+
+<html>
+...
+  <img src="https://images.dog.ceo/breeds/gaddi-indian/Gaddi.jpg" alt="Random Dog" style="max-width: 400px; height: auto;">
+...
+</html>
+```
+
+Si requiero ejecutar código Javascript en el cliente, solo debo hacer uso de una etiqueta script, crear los archivos Typescript que contienen el código e importarlos para hacer uso de ellos. Por ejemplo a continuación se hizo la lógica para obtener un gato al hacer clic en un botón:
+
+- Archivo `cat.ts`
+
+  ```ts
+  async function getCatImage() {
+    const res = await fetch("https://api.thecatapi.com/v1/images/search");
+    const data = await res.json();
+    return data[0].url;
+  }
+
+  export const setupGetCatButton = () => {
+    const buttonGetCatImage = document.getElementById("cat-image-button");
+    const catImage = document.getElementById("cat-image") as HTMLImageElement;
+
+    if (buttonGetCatImage && catImage) {
+      buttonGetCatImage.addEventListener("click", async () => {
+        const fact = await getCatImage();
+        catImage.src = fact;
+      });
+    }
+  };
+  ```
+
+- Fragmento del archivo `index.astro`
+
+  ```jsx
+    <html>
+      ...
+      <div>
+        <button id="cat-image-button">Get Cat Image</button>
+      </div>
+      <div>
+        <img id="cat-image" style="max-width: 400px; height: auto;" />
+      </div>
+    </html>
+    <script>
+    import { setupGetCatButton } from "./cat";
+    setupGetCatButton();
+    </script>
+  ```

@@ -1,16 +1,58 @@
 ---
+const title = "Hello World";
 
+const imageError =
+  "https://www.publicdomainpictures.net/pictures/190000/nahled/sad-dog-1468499671wYW,jpg";
+
+const baseUrl = "https://dog.ceo/api/breeds/image/random";
+
+// Solicitar un perrito
+const res = await fetch(baseUrl);
+const response = await res.json();
+const dogImageUrl = response?.message ?? imageError;
+
+// Solicitar multiples perritos
+const res1 = await fetch(baseUrl + "/5");
+const responseDogs = await res1.json();
+const dogImageUrls = responseDogs?.message ?? [imageError];
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro</title>
+  </head>
+  <body>
+    <h1>{title}</h1>
+    <img
+      src={dogImageUrl}
+      alt="Random Dog"
+      style="max-width: 400px; height: auto;"
+    />
+    <h2>Dogs</h2>
+    <div>
+      {
+        dogImageUrls.map((dogImage: string) => (
+          <img
+            src={dogImage}
+            alt="Random Dog"
+            style="max-width: 400px; height: auto;"
+          />
+        ))
+      }
+    </div>
+    <div>
+      <button id="cat-image-button">Get Cat Image</button>
+    </div>
+    <div>
+      <img id="cat-image" style="max-width: 400px; height: auto;" />
+    </div>
+  </body>
 </html>
+<script>
+  import { setupGetCatButton } from "./cat";
+  setupGetCatButton();
+</script>
