@@ -172,3 +172,13 @@ Si requiero ejecutar código Javascript en el cliente, solo debo hacer uso de un
     setupGetCatButton();
     </script>
   ```
+
+### Componentes
+
+Son fragmentos de código reutilizables que usualmente se guardan en la carpeta components. Así como en React, estos componentes pueden recibir props, pero la diferencia es que las props de un componente Astro en el lado cliente solo son ejecutadas una sola vez, por lo que **no es posible interactuar con las props y mucho menos pasar props de tipo callback**. Si se requiere un componente vivo, esto se soluciona con las **Client Islands** y ahí se decide si ese componente es ejecutado en el servidor o en el lado cliente.
+
+### Gestión de estilos CSS
+
+Si se usa CSS puro, es posible tener un archivo CSS global y también es posible tener archivos CSS por componente usando un scope. En caso de querer usar Tailwind, Astro tiene un pugin para integrarlo. 
+
+Para importar un archivo CSS se usa la línea de código `import "ruta/al/archivo.css"` y para estilos propios de un componente, al final del archivo se crea una etiqueta style que Astro automáticamente identificará para asignar estilos propios de ese componente.
