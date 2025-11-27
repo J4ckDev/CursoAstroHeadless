@@ -97,7 +97,7 @@ Para mantener un código formateado, vamos a hacer uso de Prettier, para lo cuá
 }
 ```
 
-## Trabajando en Astro
+### Trabajando en Astro
 
 Para escribir ejecución de código Javascript en el servidor para usarlo en los archivos `.astro`, al inicio del archivo existe algo llamado **fences**, lo cuál demarca en el framework la ejecución del código Javascript. Por ejemplo para un **Hello World** se haría lo siguiente:
 
@@ -179,7 +179,7 @@ Son fragmentos de código reutilizables que usualmente se guardan en la carpeta 
 
 ### Gestión de estilos CSS
 
-Si se usa CSS puro, es posible tener un archivo CSS global y también es posible tener archivos CSS por componente usando un scope. En caso de querer usar Tailwind, Astro tiene un pugin para integrarlo. 
+Si se usa CSS puro, es posible tener un archivo CSS global y también es posible tener archivos CSS por componente usando un scope. En caso de querer usar Tailwind, Astro tiene un pugin para integrarlo.
 
 Para importar un archivo CSS se usa la línea de código `import "ruta/al/archivo.css"` y para estilos propios de un componente, al final del archivo se crea una etiqueta style que Astro automáticamente identificará para asignar estilos propios de ese componente.
 
@@ -193,3 +193,61 @@ Astro ofrece esta opción interesante para usar archivos markdown con contenido 
 la definición de como estará estructurada la colección y mediante Zod validamos que se cumplan esas indicaciones.
 
 Ahora para crear las rutas de los archivos Markdown, se usa un archivo dinámico `[slug].astro` y se crea la función `getStaticPaths` para que Astro nos pueda generar las rutas de los archivos markdown.
+
+## ¿Qué es un CMS?
+
+Un CMS es un sistema de gestión de contenido que permite crear, almacenar y entregar el contenido de un sitio web a los usuarios finales sin la necesidad de un conocimiento técnico avanzado. Usualmente cuenta con interfaces amigables al usuario, lo que permite mantener sitios web accesibles fácilmente incluso para principiantes.
+
+## Formas para gestionar contenido
+
+Entre las diferentes formas para gestionar contenido podemos encontrar las siguientes:
+
+### Trabajando con HTML
+
+Suponiendo que queremos desarrollar nuestra página de empresa con secciones como quienes somos, contacto, misión, visión, etc. En esta opción se seguirían los siguientes pasos para su funcionamiento:
+
+![Funcionamiento de un CMS con HTML puro](./imgs/cms/HTML.png)
+
+Las principales desventajas de esto son las siguientes:
+
+- Dependemos de un desarrollador para modificar y actualizar las páginas creadas.
+- El mantenimiento es complicado porque toca repetir elementos de la página como el footer, el header, y en general todos los elementos compartidos entre páginas.
+
+### Desarrollar mi intranet o mi CMS
+
+Para evitar la dependencia de un desarrollador y que el creador de contenido pueda crear las nuevas páginas del sitio web, se puede desarollar un CMS desde cero, que es una aplicación que ya cuenta con todas las herramientas necesarias para editar o crear nuevas páginas. Los pasos para su funcionamiento podrían resumirse en los siguientes:
+
+![Funcionamiento de un CMS desarrollado desde cero](./imgs/cms/CMSPropio.png)
+
+Algunas desventajas de esto son las siguientes:
+
+- Hay que realizar más desarrollo para permitir esa autogestión de contenido.
+- Hay más complejidad, ya es necesario una base de datos, un medio de autenticación para diferenciar usuarios visitantes o clientes, de los administradores o gestores de contenido.
+- Es posible que las páginas carguen más lento porque toca cargar la información para después mostrarla al usuario.
+- Hay que pensar en la administración de la memoria del servidor donde sean guardados los ficheros como imágenes, PDFs, etc.
+
+### Usar un CMS ya desarrollado
+
+Para evitar reinventar la rueda, es posible usar CMS ya desarrollados como Wordpress o Joomla, esto nos ahorraría mucho tiempo porque ya tienen todas las herramientas necesarias para su uso. Los pasos para su funcionamiento serían los siguientes:
+
+![Funcionamiento de un CMS ya desarrollado](./imgs/cms/CMSExistente.png)
+
+Aunque está es una buena opción, pueden surgir los siguientes inconvenientes:
+
+- Necesitamos una infraestructura más compleja para desplegar el CMS.
+- Limitamos al usuario a una tecnología en concreto, lo que no daría mucha flexibilidad.
+- Los plugins de funcionalidad pueden empezar a tener incompatibilidades entre sí por falta de actualizaciones.
+- Todo el tiempo toca estar verificando las últimas actualizaciones de aplicación y servidor para evitar problemas de seguridad.
+- El rendimiento puede empeorar en algún punto, ya que con todas las abstracciones que tiene un CMS puede generar problemas en tiempos de respuesta. En la siguiente imagen puede observarse dicha limitación:
+
+  ![Problemas de rendimiento con un CMS](./imgs/cms/CMSRendimiento.png)
+
+  Aunque esto podría tratarse de corregir con caché y todo tipo de optimizaciones, esto puede llevar mucho trabajo.
+
+### Headless CMS
+
+Un Headless CMS es un sistema de gestión de contenido que se centra exclusivamente en crear, almacenar y entregar contenido, sin encargarse de como se presenta al usuario final. Esto permite que a través de una API se obtenga el contenido y permita la flexibilidad de mostrarlo en una aplicación web, en una aplicación móvil, etc. En la siguiente imagen puede observarse de forma visual como funciona el headless CMS:
+
+![Funcionamiento de un Headless CMS](./imgs/cms/HeadlessCMS.png)
+
+Además, esta opción se lleva muy bien con Static Site Generation, lo que permite un mejor SEO y generación más rápida de las páginas web que solicite un usuario final.
