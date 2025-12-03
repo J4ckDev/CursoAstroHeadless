@@ -1,34 +1,253 @@
-# Astro Headless CMS
+# Curso de Astro y Headless CMS
 
-Este proyecto fue el que desarrollé durante el curso, el comando usado para inicializar este proyecto fue `npm create astro@latest -- --template minimal`
+## ¿Otro Framework?
 
-## 🚀 Estructura del proyecto
+- Astro es una opción muy potente cuando se está desarrollando un sitio web centrado en contenido, se desea mantener una buena base de código y es necesario que sea rápido mientras se ofrece una buena experiencia de usuario.
+- React es una opción estupenda si es requerido construir un sitio dinámico o una Single Page Application (SPA).
 
-El proyecto está compuesto por la siguiente estructura:
+## Tipos de renderizado
 
-```text
-/
-├── public/ -> Archivos estáticos del proyecto como las imágenes.
-├── src/
-│   └── pages/ -> Páginas del proyecto
-│       └── index.astro
-├── astro.config.mjs -> Configuración del proyecto
-└── package.json -> Dependencias
+Para recordar los tipos de renderizado que existen actualmente son los siguientes:
+
+### HTML Estático
+
+![Flujo renderizado de HTML estático](./imgs/rendering/StaticHTML.png)
+
+El servidor envía al navegador del usuario el código HTML sin realizar algún tipo de modificación.
+
+### Clásico con PHP
+
+![Flujo renderizado de clásico con PHP](./imgs/rendering/ClassicPHP.png)
+
+El servidor ejecuta código PHP, procesa la información y usualmente usando plantillas, renderiza código HTML que es enviado al navegador del usuario.
+
+### Aplicaciones CSR / SPA
+
+![Flujo renderizado de apps CSR/SPA](./imgs/rendering/AppCSRSPA.png)
+
+En este caso el servidor no envía un archivo HTML, sino que envía una base HTML acompañado de una gran cantidad de código Javascript que ejecuta el navegador del usuario, de este modo el navegador es el encargado de montar el código HTML según las instrucciones del Javascript recibido.
+
+### Server Side Rendering (SSR)
+
+![Flujo server side rendering](./imgs/rendering/SSR.png)
+
+El servidor genera el HTML en la primera petición, de este modo el navegador puede presentar completamente cargada la página permitiendo un SEO correcto y una carga inicial más rápida. Luego ocurre la llamada hidratación, la cuál consiste en el Javascript de la aplicación toma el control y sincroniza el HTML generado con el framework de turno que estemos usando en el cliente. A partir de ahí la navegación es realizada desde el lado cliente como en una SPA, permitiendo que las páginas sean cargadas mucho más rápido sin tener que pedir todo al servidor.
+
+### Static Site Generation (SSG)
+
+![Flujo Static Site Generation](./imgs/rendering/SSG.png)
+
+El HTML es generado solo al momento de la compilación o build time, lo que crea todos los archivos estáticos, haciendo que este funcione como si fuera el primer método de renderizado de **HTML Estático**.
+
+### Renderizado híbrido
+
+Algunos frameworks permiten combinar los métodos de renderizados con **SSG** y **SSR**, esto permite una mayor velocidad en la interacción de una aplicación que tiene contenido estático y dinámico. Aunque todo depende del framework y el código escrito, a modo orientativo en el siguiente gráfico puede verse las diferentes velocidades entre los distintos tipos de renderizado.
+
+![Comparativa de tiempos de renderizado entre los tipos mencionados anteriormente](./imgs/rendering/TimeVsRendering.png)
+
+Algunas apreciaciones que surgen a partir del gráfico son las siguientes:
+
+- El código puro es lo más rápido, pero para aplicaciones grandes sería un problema mantener toda una base de código y crearía una gran complejidad de uso.
+- SSG puede funcionar igual de rápido que si fuera código puro, pero eso depende del framework. La diferencia es que aquí si es posible tener un código mantenible por la posibilidad de crear una base de código en componentes, funciones, etc.
+- Para los demás métodos, hay más tiempos de procesamiento, pero esto no indica que sean malos sino que todo va a depender de su aplicación.
+
+La conclusión es que **SSG** será la mejor opción si nuestro sitio está orientado al contenido que va a cambiar poco, necesitamos tener un buen SEO y cargas rápidas; mientras que los demás métodos serán útiles en aplicaciones que seán muy dinámicas y su contenido cambie constantemente.
+
+## ¿Qué es Astro?
+
+Es un framework Javascript orientado a sitios web de contenido, lo que permite un uso orientado a funnels de marketing, blogs, e-commerce, entre otros. Entre sus características más destacadas están las siguientes:
+
+- Por defecto Astro solo coloca el Javascript que sea necesario, si no lo es solo compila en HTML y CSS.
+- Integración con otros frameworks como React, Vue, Svelte, etc.
+- El enrutamiento está basado en la organización de carpetas en la que sea organizado el código.
+- Tiene un middleware que permite ejecutar tareas de autenticación, registro de eventos, o manejo de datos.
+- Tiene su propio controlador de variables de entorno.
+
+Más info en [Astro](https://astro.build/), [Astro Docs](https://docs.astro.build) o [Discord server](https://astro.build/chat).
+
+### Funcionalidades ricas de Astro
+
+En caso de necesitar interactividad en una página web, usualmente usamos Javascript para hacer peticiones a un backend o para realizar alguna otra funcionalidad dinámica, pero si ese dinamismo se vuelve muy complejo y por ejemplo toca mantener estados, en Javascript puro sería un poco más complejo. Por lo cuál, Astro cuenta con la funcionalidad de **Client Islands** donde es posible usar frameworks como React, Svelte, Vue, etc; y en conjunto existen las **Server Actions** que permite la ejecución de acciones como el registro de los datos de un formulario de registro.
+
+## Creación de un proyecto con Astro
+
+Para la creación de un nuevo proyecto Astro se siguen los siguientes pasos:
+
+1. Ejecutar en un terminal el comando `npm create astro@latest`. Si se requiere otra versión no se usa **latest** sino la versión deseada.
+2. En el terminal aparecerá la pregunta **Where should we create your new project?**, esto se responde dando la ubicación donde quiero mi proyecto. Si tengo una carpeta vacía ya creada y ejecuté el comando dentro de ella, solo debo colocar un punto `.`, sino coloco el nombre de la carpeta que tendrá el proyecto. En mi caso en donde ejecuté el comando del paso 1, le indiqué a Astro que creara el proyecto en la carpeta `./astro-headless-cms`.
+3. Luego aparecerá la pregunta **How would you like to start your new project?**, de las 4 opciones que muestra usé la última opción _Use minimal (empty) template_, de este modo tengo la estrucutura del proyecto con solo una página.
+4. Las otras preguntas son si se instalan las dependencias (seleccioné si para ahorrarme un `npm install`) y si se inicializa un repositorio (en mi caso seleccioné si para ahorrarme el `git init`).
+5. Por último, Astro se encarga de configurar todo y solo es correr el comando `npm run dev`.
+
+### Algunas configuraciones
+
+Para mantener un código formateado, vamos a hacer uso de Prettier, para lo cuál lo vamos a instalar en las dependencias del proyecto usando el comando `npm install --save-dev prettier` y después instalamos un plugin para formatear los archivos de astro con el comando `npm install prettier-plugin-astro --save-dev`, luego se crea un archivo `.prettierrc` con la siguiente información:
+
+```json
+{
+  "plugins": ["prettier-plugin-astro"],
+  "overrides": [
+    {
+      "files": "*.astro",
+      "options": {
+        "parser": "astro"
+      }
+    }
+  ]
+}
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Trabajando en Astro
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Para escribir ejecución de código Javascript en el servidor para usarlo en los archivos `.astro`, al inicio del archivo existe algo llamado **fences**, lo cuál demarca en el framework la ejecución del código Javascript. Por ejemplo para un **Hello World** se haría lo siguiente:
 
-## 🧞 Comandos disponibles
+```jsx
+---
+const title = "Hello World";
+---
 
-Todos los comandos que pueden ejecutarse para el proyecto en el terminal:
+<html>
+...
+  <h1>{title}</h1>
+...
+</html>
+```
 
-| Command                   | Action                                            |
-| :------------------------ | :------------------------------------------------ |
-| `npm install`             | Instalar dependencias                             |
-| `npm run dev`             | Iniciar un servidor local en `localhost:4321`     |
-| `npm run build`           | Compilar el proyecto a la carpeta `./dist/`       |
-| `npm run preview`         | Previsualizar la compilación antes del despliegue |
-| `npm run astro ...`       | Ejecutar los comandos de astro como`astro check`  |
-| `npm run astro -- --help` | Obtener la ayuda de Astro CLI                     |
+Si por ejemplo realizo una petición a una URL como `https://dog.ceo/api/breeds/image/random` para obtener una imagen aleatoria de perritos y la ejecuto en el archivo `.astro`, como este framework por defecto está en modo SSG, al hacer un `npm run build` la aplicación ejecuta el código Javascript, obtiene la URL y esta quedará como un `src` estático con la ubicación a la última imagen generada aleatoriamente.
+
+```jsx
+---
+const res = await fetch("https://dog.ceo/api/breeds/image/random");
+const response = await res.json();
+const dogImageUrl = response?.message ?? imageError;
+
+// Si en la compilación dogImageUrl es igual a https://images.dog.ceo/breeds/gaddi-indian/Gaddi.jpg entonces el HTML resultante será
+---
+
+<html>
+...
+  <img src="https://images.dog.ceo/breeds/gaddi-indian/Gaddi.jpg" alt="Random Dog" style="max-width: 400px; height: auto;">
+...
+</html>
+```
+
+Si requiero ejecutar código Javascript en el cliente, solo debo hacer uso de una etiqueta script, crear los archivos Typescript que contienen el código e importarlos para hacer uso de ellos. Por ejemplo a continuación se hizo la lógica para obtener un gato al hacer clic en un botón:
+
+- Archivo `cat.ts`
+
+  ```ts
+  async function getCatImage() {
+    const res = await fetch("https://api.thecatapi.com/v1/images/search");
+    const data = await res.json();
+    return data[0].url;
+  }
+
+  export const setupGetCatButton = () => {
+    const buttonGetCatImage = document.getElementById("cat-image-button");
+    const catImage = document.getElementById("cat-image") as HTMLImageElement;
+
+    if (buttonGetCatImage && catImage) {
+      buttonGetCatImage.addEventListener("click", async () => {
+        const fact = await getCatImage();
+        catImage.src = fact;
+      });
+    }
+  };
+  ```
+
+- Fragmento del archivo `index.astro`
+
+  ```jsx
+    <html>
+      ...
+      <div>
+        <button id="cat-image-button">Get Cat Image</button>
+      </div>
+      <div>
+        <img id="cat-image" style="max-width: 400px; height: auto;" />
+      </div>
+    </html>
+    <script>
+      import { setupGetCatButton } from "./cat";
+      setupGetCatButton();
+    </script>
+  ```
+
+### Componentes
+
+Son fragmentos de código reutilizables que usualmente se guardan en la carpeta components. Así como en React, estos componentes pueden recibir props, pero la diferencia es que las props de un componente Astro en el lado cliente solo son ejecutadas una sola vez, por lo que **no es posible interactuar con las props y mucho menos pasar props de tipo callback**. Si se requiere un componente vivo, esto se soluciona con las **Client Islands** y ahí se decide si ese componente es ejecutado en el servidor o en el lado cliente.
+
+### Gestión de estilos CSS
+
+Si se usa CSS puro, es posible tener un archivo CSS global y también es posible tener archivos CSS por componente usando un scope. En caso de querer usar Tailwind, Astro tiene un pugin para integrarlo.
+
+Para importar un archivo CSS se usa la línea de código `import "ruta/al/archivo.css"` y para estilos propios de un componente, al final del archivo se crea una etiqueta style que Astro automáticamente identificará para asignar estilos propios de ese componente.
+
+### Layouts
+
+Con el objetivo de reutilizar código para diferentes interfaces, es posible hacer uso de layouts, lo que nos permite crear una estructura para usarlo en las diferentes páginas de la aplicación. Para eso en los archivos del layout hacemos uso de la etiqueta `<slot />`, con la cuál le indicamos a Astro que ahí debe montar los children que le indiquemos. Es posible tener múltiples slot en un mismo layput siempre y cuando se le asigne un ID, para que Astro sepa donde montar lo que le indiquemos.
+
+### Gestión de colecciones Markdown
+
+Astro ofrece esta opción interesante para usar archivos markdown con contenido y metadatos, esto es útil para mostrar documentación técnica o para mostrar un blog. Usando las **fences** adicionamos los metadatos que queremos mostrar en el archivo markdown, y para validar esos metadatos creamos
+la definición de como estará estructurada la colección y mediante Zod validamos que se cumplan esas indicaciones.
+
+Ahora para crear las rutas de los archivos Markdown, se usa un archivo dinámico `[slug].astro` y se crea la función `getStaticPaths` para que Astro nos pueda generar las rutas de los archivos markdown.
+
+## ¿Qué es un CMS?
+
+Un CMS es un sistema de gestión de contenido que permite crear, almacenar y entregar el contenido de un sitio web a los usuarios finales sin la necesidad de un conocimiento técnico avanzado. Usualmente cuenta con interfaces amigables al usuario, lo que permite mantener sitios web accesibles fácilmente incluso para principiantes.
+
+## Formas para gestionar contenido
+
+Entre las diferentes formas para gestionar contenido podemos encontrar las siguientes:
+
+### Trabajando con HTML
+
+Suponiendo que queremos desarrollar nuestra página de empresa con secciones como quienes somos, contacto, misión, visión, etc. En esta opción se seguirían los siguientes pasos para su funcionamiento:
+
+![Funcionamiento de un CMS con HTML puro](./imgs/cms/HTML.png)
+
+Las principales desventajas de esto son las siguientes:
+
+- Dependemos de un desarrollador para modificar y actualizar las páginas creadas.
+- El mantenimiento es complicado porque toca repetir elementos de la página como el footer, el header, y en general todos los elementos compartidos entre páginas.
+
+### Desarrollar mi intranet o mi CMS
+
+Para evitar la dependencia de un desarrollador y que el creador de contenido pueda crear las nuevas páginas del sitio web, se puede desarollar un CMS desde cero, que es una aplicación que ya cuenta con todas las herramientas necesarias para editar o crear nuevas páginas. Los pasos para su funcionamiento podrían resumirse en los siguientes:
+
+![Funcionamiento de un CMS desarrollado desde cero](./imgs/cms/CMSPropio.png)
+
+Algunas desventajas de esto son las siguientes:
+
+- Hay que realizar más desarrollo para permitir esa autogestión de contenido.
+- Hay más complejidad, ya es necesario una base de datos, un medio de autenticación para diferenciar usuarios visitantes o clientes, de los administradores o gestores de contenido.
+- Es posible que las páginas carguen más lento porque toca cargar la información para después mostrarla al usuario.
+- Hay que pensar en la administración de la memoria del servidor donde sean guardados los ficheros como imágenes, PDFs, etc.
+
+### Usar un CMS ya desarrollado
+
+Para evitar reinventar la rueda, es posible usar CMS ya desarrollados como Wordpress o Joomla, esto nos ahorraría mucho tiempo porque ya tienen todas las herramientas necesarias para su uso. Los pasos para su funcionamiento serían los siguientes:
+
+![Funcionamiento de un CMS ya desarrollado](./imgs/cms/CMSExistente.png)
+
+Aunque está es una buena opción, pueden surgir los siguientes inconvenientes:
+
+- Necesitamos una infraestructura más compleja para desplegar el CMS.
+- Limitamos al usuario a una tecnología en concreto, lo que no daría mucha flexibilidad.
+- Los plugins de funcionalidad pueden empezar a tener incompatibilidades entre sí por falta de actualizaciones.
+- Todo el tiempo toca estar verificando las últimas actualizaciones de aplicación y servidor para evitar problemas de seguridad.
+- El rendimiento puede empeorar en algún punto, ya que con todas las abstracciones que tiene un CMS puede generar problemas en tiempos de respuesta. En la siguiente imagen puede observarse dicha limitación:
+
+  ![Problemas de rendimiento con un CMS](./imgs/cms/CMSRendimiento.png)
+
+  Aunque esto podría tratarse de corregir con caché y todo tipo de optimizaciones, esto puede llevar mucho trabajo.
+
+### Headless CMS
+
+Un Headless CMS es un sistema de gestión de contenido que se centra exclusivamente en crear, almacenar y entregar contenido, sin encargarse de como se presenta al usuario final. Esto permite que a través de una API se obtenga el contenido y permita la flexibilidad de mostrarlo en una aplicación web, en una aplicación móvil, etc. En la siguiente imagen puede observarse de forma visual como funciona el headless CMS:
+
+![Funcionamiento de un Headless CMS](./imgs/cms/HeadlessCMS.png)
+
+Además, esta opción se lleva muy bien con Static Site Generation, lo que permite un mejor SEO y generación más rápida de las páginas web que solicite un usuario final.
