@@ -251,3 +251,5 @@ Un Headless CMS es un sistema de gestión de contenido que se centra exclusivame
 ![Funcionamiento de un Headless CMS](./imgs/cms/HeadlessCMS.png)
 
 Además, esta opción se lleva muy bien con Static Site Generation, lo que permite un mejor SEO y generación más rápida de las páginas web que solicite un usuario final.
+
+Como punto de partida se hizo `git clone https://github.com/content-island/workshop-start-step`, y se obtuvo un blog inicial al que se le van a adicionar las funcionalidades requeridas para este punto del curso.
