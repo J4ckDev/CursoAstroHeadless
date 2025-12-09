@@ -1,6 +1,6 @@
 # John's Web Dev Blog
 
-A modern blog website built with Astro, TypeScript, and Tailwind CSS, featuring responsive design and custom typography scaling.
+Proyecto de partida para el curso de Headless CMS con Astro.
 
 ## 🚀 Project Structure
 
@@ -9,19 +9,24 @@ A modern blog website built with Astro, TypeScript, and Tailwind CSS, featuring 
 ├── public/
 │   └── favicon.svg
 ├── src/
-│   ├── components/
+│   ├── assets/ -> Elementos estáticos del proyecto
+│   │   ├── icons
+│   │   ├── shapes
+│   ├── components/ -> Componentes reutilizables
 │   │   ├── Header.astro
-│   │   └── Footer.astro
-│   ├── layouts/
+│   │   ├── Footer.astro
+│   │   └── ...
+│   ├── layouts/ -> Elementos que componen la base de la aplicación con slots con nombre
 │   │   └── Layout.astro
-│   ├── pages/
+│   ├── lib/ -> Lugar donde se organizan las intancias de las librerias
+│   ├── pages/ -> Páginas de la aplicación
 │   │   ├── index.astro (Home page)
 │   │   ├── about.astro (About page)
 │   │   └── post.astro (Single post page)
+│   ├── pods/ -> Componentes ricos del proyecto. Aquí se encapsulan islas de funcionalidad con un dominio aislado, tiene sus propios componentes, servicios y modelos. Esto no es propio de Astro, solo es el nombre que se le dio.
 │   └── styles/
 │       └── global.css
 ├── astro.config.mjs
-├── postcss.config.js
 ├── package.json
 └── tsconfig.json
 ```
@@ -31,7 +36,6 @@ A modern blog website built with Astro, TypeScript, and Tailwind CSS, featuring 
 - **Astro** - Static site generator
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Utility-first CSS framework
-- **PostCSS** - CSS processing
 - **Vite** - Build tool
 
 ## 🎨 Design Features
@@ -103,10 +107,6 @@ The website is fully responsive and adapts to different screen sizes:
 ### Tailwind CSS
 
 Configured with custom colors and typography. See `astro.config.mjs` for Vite plugin setup.
-
-### PostCSS
-
-Basic configuration with Tailwind CSS and Autoprefixer. See `postcss.config.js`.
 
 ### Typography
 

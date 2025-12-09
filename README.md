@@ -252,4 +252,17 @@ Un Headless CMS es un sistema de gestión de contenido que se centra exclusivame
 
 Además, esta opción se lleva muy bien con Static Site Generation, lo que permite un mejor SEO y generación más rápida de las páginas web que solicite un usuario final.
 
-Como punto de partida se hizo `git clone https://github.com/content-island/workshop-start-step`, y se obtuvo un blog inicial al que se le van a adicionar las funcionalidades requeridas para este punto del curso.
+Algunos Headless CMS que existen son los siguientes:
+
+- [Strapi](https://strapi.io)
+- [Contentful](https://contentful.com)
+- [Sanity](https://sanity.io)
+- [Content Island](https://contentisland.net)
+
+## Desarrollo del proyecto final
+
+En el caso del curso usaremos como Headless CMS a **Content Island**, y como aplicación clonaremos un blog inicial con el comando `git clone https://github.com/content-island/workshop-start-step`, al cual le serán adicionadas las funcionalidades requeridas para este punto del curso.
+
+Luego de registrarme en la platafora, hice un proyecto y usé la plantilla de **Sitio Personal**, esto me generó todo lo necesario para poderlo integrar en el proyecto final del curso. En la [documentación](https://docs.contentisland.net/es/get-started/personal-site/) se puede encontrar otras partes que se pueden modificar del proyecto.
+
+Para integrar en el proyecto Astro el contenido, es posible usar una librería que ofrece la plataforma de Content Island, la cuál instalé con el comando `npm install @content-island/api-client`.
