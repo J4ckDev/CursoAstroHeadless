@@ -266,3 +266,105 @@ En el caso del curso usaremos como Headless CMS a **Content Island**, y como apl
 Luego de registrarme en la platafora, hice un proyecto y usé la plantilla de **Sitio Personal**, esto me generó todo lo necesario para poderlo integrar en el proyecto final del curso. En la [documentación](https://docs.contentisland.net/es/get-started/personal-site/) se puede encontrar otras partes que se pueden modificar del proyecto.
 
 Para integrar en el proyecto Astro el contenido, es posible usar una librería que ofrece la plataforma de Content Island, la cuál instalé con el comando `npm install @content-island/api-client`.
+
+Como la interacción con Content Island requiere un API KEY, integramos una variable de entorno llamada `CONTENT_ISLAND_SECRET_TOKEN` y en el archivo `astro.config.mjs` fue adicionada la siguiente configuración en el objeto de `defineConfig`:
+
+```javascript
+import { defineConfig, envField } from 'astro/config';
+//otro código
+export default defineConfig({
+  env: {
+    ...,
+    schema: {
+      CONTENT_ISLAND_SECRET_TOKEN: envField.string({
+        context: 'server', // Define si es una variable de entorno disponible en el servidor o en el cliente
+        access: 'secret', // El nivel de acceso
+        optional: false, // Si es una variable opcional
+        default: 't0k3nex4mpl3', // Valor por defecto si no existe la variable de entorno
+      }),
+    },
+  },
+})
+```
+
+También fue creado un archivo `client.ts` en la carpeta `libs` para inicializar Content Island y posteriormente usarlo en los pods o donde se requiera.
+
+## Integración de React
+
+Astro permite integrar librerias y otros frameworks, en nuestro caso usaremos React para hacer la gestión de los likes de los posts. Para configurar esto se siguieron los siguientes pasos:
+
+1. Instalar React con el comando `npm install @astrojs/react`.
+2. En el archivo `astro.config.mjs` adicionar lo siguiente en la configuración del objeto `defineConfig`:
+
+   ```javascript
+   import react from '@astrojs/react';
+   // otro código
+   export default defineConfig({
+     integrations: [react()],
+     ...
+   })
+   ```
+
+Es importante mencionar que la integración de librerías o frameworks dentro de astro se haría para interactividad más avanzada, en este caso para entender su manejo se hizo la gestión de likes con el localstorage y un componente de React. En el mundo real se haría con una conexión a una API y los likes los alamacenaría la base de datos.
+
+## Creando el componente
+
+El componente del like es el siguiente:
+
+```jsx
+import { useState, useEffect } from 'react';
+
+export const LikeButton: React.FC = () => {
+  const [likes, setLikes] = useState<number>(0);
+
+  useEffect(() => {
+    const storedLikes = localStorage.getItem('likes');
+    if (storedLikes) {
+      setLikes(parseInt(storedLikes, 10));
+    }
+  }, []);
+
+  const handleLike = () => {
+    const newLikes = likes + 1;
+    setLikes(newLikes);
+    localStorage.setItem('likes', newLikes.toString());
+  };
+
+  return (
+    <div className="flex items-center">
+      <button
+        type="button"
+        className="group w-fit cursor-pointer rounded-full p-1 transition-colors duration-300"
+        aria-label="Like"
+        title="Like this post"
+        onClick={handleLike}
+      >
+        <svg
+          aria-hidden="true"
+          className="flex h-5.5 w-5.5 items-center justify-center transition-colors duration-300 group-hover:text-red-500"
+          xmlns="http://www.w3.org/2000/svg"
+          width="1em"
+          height="1em"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="currentColor"
+            d="M12 19.75a.75.75 0 0 1-.53-.22L4.7 12.74a5 5 0 0 1 0-7a4.95 4.95 0 0 1 7 0L12 6l.28-.28a4.92 4.92 0 0 1 3.51-1.46a4.92 4.92 0 0 1 3.51 1.45a5 5 0 0 1 0 7l-6.77 6.79a.75.75 0 0 1-.53.25m-3.79-14a3.44 3.44 0 0 0-2.45 1a3.48 3.48 0 0 0 0 4.91L12 17.94l6.23-6.26a3.47 3.47 0 0 0 0-4.91a3.4 3.4 0 0 0-2.44-1a3.44 3.44 0 0 0-2.45 1l-.81.81a.77.77 0 0 1-1.06 0l-.81-.81a3.44 3.44 0 0 0-2.45-1.02"
+          />
+        </svg>
+      </button>
+      <span className="text-xs">{likes}</span>
+    </div>
+  );
+};
+
+export default LikeButton;
+```
+
+Ahora para usarlo y que mantenga su interactividad, en donde se use debe invocarse de la siguiente forma:
+
+```jsx
+<LikeButton client:load />
+```
+
+Con `client:load` nos aseguramos de que Astro monte el componente interactivo, si omitimos esto astro lo renderiza de forma estática y no funcionaría. También se puede debuggear desde la pestaña Sources del navegador al abrir la ventana de herramientas de desarrollador.
