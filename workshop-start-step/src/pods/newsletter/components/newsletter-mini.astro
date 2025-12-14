@@ -16,7 +16,10 @@ const { content } = Astro.props;
   <h2 class="font-geist font-bold" id="newsletter-aside-heading">{content.title}</h2>
   <p class="text-sm">{content.description}</p>
 
-  <form class="border-text relative flex items-center justify-between gap-2 rounded-xl border py-2 pr-2 pl-4">
+  <form
+    id="newsletter-form-mini"
+    class="border-text relative flex items-center justify-between gap-2 rounded-xl border py-2 pr-2 pl-4"
+  >
     <label for="newsletter-email" class="sr-only">{content.inputLabel}</label>
     <input
       name="email"
@@ -35,3 +38,13 @@ const { content } = Astro.props;
     </button>
   </form>
 </section>
+
+<script>
+  import { handleSubmit } from '#pods/newsletter/newsletter.business.ts';
+
+  const form = document.getElementById('newsletter-form-mini');
+
+  if (form && form instanceof HTMLFormElement) {
+    form.addEventListener('submit', e => handleSubmit(e));
+  }
+</script>

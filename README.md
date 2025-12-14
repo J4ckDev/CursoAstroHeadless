@@ -418,3 +418,5 @@ export const server = {
 ```
 
 Luego se usaron estas funciones en el componente de likes usando `import { actions } from 'astro:actions';`, y ya con el objeto actions disponible, nos permite acceder a las funciones que necesitemos. En caso de que el autocompletador de código no detecte las actions, con el comando `npm run build` se puede mostrar nuevamente, o si se había corrido el código con `npm run dev` se para el servidor y se vuelve a ejecutar.
+
+Otro ejemplo donde se pueden usar Actions, es el manejo de formularios, para este ejemplo haremos uso de [Resend](https://resend.com/home) para enviar correos electrónicos fácilmente. Para instalarlo en el proyecto se ejecutó el comando `npm install resend`.

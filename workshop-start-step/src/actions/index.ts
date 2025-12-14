@@ -1,7 +1,12 @@
 import { defineAction } from 'astro:actions';
+import { Resend } from 'resend';
 
+import { RESEND_API_KEY, FROM_EMAIL, TO_EMAIL } from 'astro:env/server';
 import { addLike, getLikes } from './repository';
 import type { LikesResponse } from './model';
+import { z } from 'astro/zod';
+
+const resend = new Resend(RESEND_API_KEY);
 
 export const server = {
   addLike: defineAction<LikesResponse>({
@@ -12,6 +17,26 @@ export const server = {
   getLikes: defineAction<LikesResponse>({
     async handler(slug) {
       return { likes: await getLikes(slug) };
+    },
+  }),
+  sendSubscription: defineAction({
+    accept: 'form',
+    input: z.object({
+      email: z.string().email('Invalid email'),
+    }),
+    handler: async input => {
+      try {
+        const { email } = input;
+        await resend.emails.send({
+          from: FROM_EMAIL,
+          to: TO_EMAIL,
+          subject: 'Hello World',
+          html: `<p>Congrats on sending your <strong>${email}</strong></p>`,
+        });
+        return { success: true, message: 'E-mail sent successfully' };
+      } catch (error) {
+        return { success: false, message: 'There was an error sending the e-mail' };
+      }
     },
   }),
 };
