@@ -368,3 +368,53 @@ Ahora para usarlo y que mantenga su interactividad, en donde se use debe invocar
 ```
 
 Con `client:load` nos aseguramos de que Astro monte el componente interactivo, si omitimos esto astro lo renderiza de forma estática y no funcionaría. También se puede debuggear desde la pestaña Sources del navegador al abrir la ventana de herramientas de desarrollador.
+
+## Actions de Astro
+
+Las Actions de Astro ejecutan código en el servidor y esto es útil para hacer peticiones a un backend. En nuestro caso como no tenemos un backend usaremos las Actions para guardar la cantidad de likes de los post en la memoria del servidor, esto sería a modo de ejemplo porque lo correcto es guardarlo en una base de datos. La configuración de las Actions es realizada siguiendo estos pasos:
+
+1. Instalar un adaptador al proyecto dependiendo del servidor que vaya a utilizarse, puede ser NodeJS, Netlify o Deno. En nuestro caso elegimos NodeJS para que nos atemos a un proveedor específico de Cloud, por lo cuál instalamos el runtime con el comando `npm install @astrojs/node`. **Es importante tener en cuenta que al momento de usar un adaptador de este estilo, en el build Astro dejará de generar un sitio web estático y el contenido deberá desplegarse en un servidor que ejecute el runtime elegido.**
+2. Una vez instalado, nos vamos al archivo `astro.config.mjs` en el cuál importamos y configuramos el adapator elegido de la siguiente forma:
+
+   ```javascript
+     import node from '@astrojs/node';
+     // otro código
+     export default defineConfig({
+       adapter: node({
+         mode: 'standalone'
+       }),
+       ...
+     })
+   ```
+
+   Existen varios modos, en el **standalone** crea su propio servidor Node y en el modo **embedded** se integra a un servidor Node existente.
+
+3. Por último, hay que crear una carpeta llamada `actions` en la raíz de la carpeta `src/`.
+
+### Uso de las Actions
+
+Ahora para usar las Actions, hay que crear un archivo `index.ts`, dentro de la carpeta `actions` creada anteriormente, en el cual se debe exportar un objeto `server` que contendrá las actions definidas usando la función `defineAction`.
+
+Luego de crear las funciones necesarias para almacenar los likes, se hizo la siguiente configuración en el archivo `index.ts`.
+
+```javascript
+import { defineAction } from 'astro:actions';
+
+import { addLike, getLikes } from './repository';
+import type { LikesResponse } from './model';
+
+export const server = {
+  addLike: defineAction<LikesResponse>({
+    async handler(slug) {
+      return { likes: await addLike(slug) };
+    },
+  }),
+  getLikes: defineAction<LikesResponse>({
+    async handler(slug) {
+      return { likes: await getLikes(slug) };
+    },
+  }),
+};
+```
+
+Luego se usaron estas funciones en el componente de likes usando `import { actions } from 'astro:actions';`, y ya con el objeto actions disponible, nos permite acceder a las funciones que necesitemos. En caso de que el autocompletador de código no detecte las actions, con el comando `npm run build` se puede mostrar nuevamente, o si se había corrido el código con `npm run dev` se para el servidor y se vuelve a ejecutar.
