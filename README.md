@@ -420,3 +420,11 @@ export const server = {
 Luego se usaron estas funciones en el componente de likes usando `import { actions } from 'astro:actions';`, y ya con el objeto actions disponible, nos permite acceder a las funciones que necesitemos. En caso de que el autocompletador de código no detecte las actions, con el comando `npm run build` se puede mostrar nuevamente, o si se había corrido el código con `npm run dev` se para el servidor y se vuelve a ejecutar.
 
 Otro ejemplo donde se pueden usar Actions, es el manejo de formularios, para este ejemplo haremos uso de [Resend](https://resend.com/home) para enviar correos electrónicos fácilmente. Para instalarlo en el proyecto se ejecutó el comando `npm install resend`.
+
+## Transiciones entre páginas
+
+Como Astro no es una SPA, la experiencia de usuario podría verse menos fluída por la recarga completa de las páginas web. Esto se soluciona con el soporte de los navegadores en **View Transitions**, por lo que Astro ofrece unas transitions para lograr esa fluidez.
+
+Para este proyecto en el archivo `layout.astro` se importa el `ClientRouter` de `astro:transitions` y colocamos este componente al final del head. Con esto ya logramos una interacción más fluida al colocar un fade.
+
+Ahora si se quiere una animación personalizada en la que cuando se haga clic en un post se muestre una animación donde el título del listado crezca cuando se haga clic en el post, podemos usar `transition:name` para relacionar los tags h correspondientes a los títulos mostrados tanto en el componente `Body` del pod **post** y el componente `PostCard` del pod **post-collection**.
