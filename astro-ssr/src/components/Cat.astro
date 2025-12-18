@@ -1,0 +1,12 @@
+---
+import { getRandomCatImage } from "../api/animal.api";
+import RandomImage from "./RandomImage.astro";
+
+const catImageUrl = await getRandomCatImage();
+---
+
+<RandomImage
+    url={catImageUrl}
+    alt="Random cat image"
+    title="🐱 Random Cat Image"
+/>

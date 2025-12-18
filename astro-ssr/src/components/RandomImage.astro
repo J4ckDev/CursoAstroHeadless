@@ -1,0 +1,14 @@
+---
+interface Props {
+    url: string;
+    alt: string;
+    title: string;
+}
+
+const { url, alt, title } = Astro.props;
+---
+
+<div>
+    <h2>{title}</h2>
+    <img src={url} alt={alt} style="max-width: 400px" />
+</div>

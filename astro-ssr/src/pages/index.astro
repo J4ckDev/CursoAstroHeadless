@@ -1,0 +1,27 @@
+---
+export const prerender = false; // Indicar a astro que no use SSG
+
+import Cat from "../components/Cat.astro";
+import Dog from "../components/Dog.astro";
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Astro</title>
+    </head>
+    <body>
+        <h1>Random Pets Images</h1>
+        <Dog />
+        <Cat server:defer>
+            <div slot="fallback">
+                <span style="color: #114488; font-size: 1.5rem"
+                    >🐱Loading cat fact...</span
+                >
+            </div>
+        </Cat>
+    </body>
+</html>

@@ -428,3 +428,11 @@ Como Astro no es una SPA, la experiencia de usuario podría verse menos fluída 
 Para este proyecto en el archivo `layout.astro` se importa el `ClientRouter` de `astro:transitions` y colocamos este componente al final del head. Con esto ya logramos una interacción más fluida al colocar un fade.
 
 Ahora si se quiere una animación personalizada en la que cuando se haga clic en un post se muestre una animación donde el título del listado crezca cuando se haga clic en el post, podemos usar `transition:name` para relacionar los tags h correspondientes a los títulos mostrados tanto en el componente `Body` del pod **post** y el componente `PostCard` del pod **post-collection**.
+
+## Server side rendering y streaming
+
+Astro permite trabajar de forma híbrida con Server Side Rendering y Static Site Generation. En nuestro caso usaremos el runtime de NodeJS que configuramos de la misma forma como en la sección de [Actions de astro](#actions-de-astro), luego en el archivo `index.astro` añ inicio de las fences se coloca `export const prerender = false;` para indicarle a Astro que no use SSG y en su defecto use SSR.
+
+Ahora como en el ejemplo se cargan imágenes de una API externa, como estás cargan muy rápido se le adicionó un timeout de 5 segundos para simular esa demora, esto con el objetivo de observar el streaming (envío del HTML por partes) que tiene configurado astro por defecto, permitiendo así que el contenido de la página que esté listo sea enviado al cliente mientras se carga el resto de contenido. Para lograr esto, se dividió la página en componentes, uno para la imagen de un gato y otro para la imagen de un perro y como ambos componentes se renderizan de forma asíncrona, Astro carga primero al perro y luego al gato.
+
+En caso de que un layout haga algún await y dentro tiene varios slot, para evitar que eso bloquee el streaming podemos usar la directiva `server:defer` y adicionalmente podemos inyectar un indicador de carga indicando el slot `fallback` para indicarle al usuario que parte del sitio aún se está cargando.
